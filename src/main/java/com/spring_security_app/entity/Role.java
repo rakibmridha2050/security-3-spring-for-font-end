@@ -1,4 +1,4 @@
-package com.spring_security_app.domain;
+package com.spring_security_app.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -1,7 +1,7 @@
 package com.spring_security_app.util;
 
 
-import com.spring_security_app.domain.StudentModel;
+import com.spring_security_app.entity.StudentModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;

@@ -1,7 +1,7 @@
 package com.spring_security_app.security.services;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.spring_security_app.domain.User;
+import com.spring_security_app.entity.User;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

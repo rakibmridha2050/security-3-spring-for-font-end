@@ -1,4 +1,4 @@
-package com.spring_security_app.model;
+package com.spring_security_app.dto;
 
 import java.util.List;
 import lombok.Getter;

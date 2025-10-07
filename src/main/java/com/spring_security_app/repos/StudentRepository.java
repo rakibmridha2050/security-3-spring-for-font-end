@@ -1,6 +1,6 @@
 package com.spring_security_app.repos;
 
-import com.spring_security_app.domain.StudentModel;
+import com.spring_security_app.entity.StudentModel;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

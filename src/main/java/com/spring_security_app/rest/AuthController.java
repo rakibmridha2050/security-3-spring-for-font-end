@@ -1,10 +1,10 @@
 package com.spring_security_app.rest;
 
 
-import com.spring_security_app.domain.Role;
-import com.spring_security_app.domain.User;
+import com.spring_security_app.entity.Role;
+import com.spring_security_app.entity.User;
 import com.spring_security_app.enums.ERole;
-import com.spring_security_app.model.JwtResponse;
+import com.spring_security_app.dto.JwtResponse;
 import com.spring_security_app.payload.request.LoginRequest;
 import com.spring_security_app.payload.request.SignupRequest;
 import com.spring_security_app.payload.response.MessageResponse;
@@ -27,9 +27,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.HashSet;
 import java.util.Set;
 
-@CrossOrigin(origins = "*", maxAge = 3600)
+//@CrossOrigin(origins = "*", maxAge = 3600)
 //for Angular Client (withCredentials)
-//@CrossOrigin(origins = "http://localhost:8081", maxAge = 3600, allowCredentials="true")
+@CrossOrigin(origins = "http://localhost:8081", maxAge = 3600, allowCredentials="true")
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -124,7 +124,7 @@ public class AuthController {
     }
 
     user.setRoles(roles);
-    userRepository.save(user);
+     userRepository.save(user);
 
     return ResponseEntity.ok(new MessageResponse("User registered successfully!"));
   }

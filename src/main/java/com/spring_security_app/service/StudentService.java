@@ -1,7 +1,7 @@
 package com.spring_security_app.service;
 
 
-import com.spring_security_app.domain.StudentModel;
+import com.spring_security_app.entity.StudentModel;
 import com.spring_security_app.repos.StudentRepository;
 import com.spring_security_app.util.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;

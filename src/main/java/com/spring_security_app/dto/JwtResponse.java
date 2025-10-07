@@ -1,6 +1,6 @@
-package com.spring_security_app.model;
+package com.spring_security_app.dto;
 
-import com.spring_security_app.domain.User;
+import com.spring_security_app.entity.User;
 
 public class JwtResponse {
 

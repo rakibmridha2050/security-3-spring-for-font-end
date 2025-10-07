@@ -1,6 +1,6 @@
 package com.spring_security_app.security.services;
 
-import com.spring_security_app.domain.User;
+import com.spring_security_app.entity.User;
 import com.spring_security_app.repos.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;

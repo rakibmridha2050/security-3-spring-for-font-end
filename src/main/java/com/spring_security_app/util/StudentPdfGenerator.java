@@ -4,7 +4,7 @@ package com.spring_security_app.util;
 
 
 
-import com.spring_security_app.domain.StudentModel;
+import com.spring_security_app.entity.StudentModel;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;

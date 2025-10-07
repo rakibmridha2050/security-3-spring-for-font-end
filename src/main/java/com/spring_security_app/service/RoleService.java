@@ -1,7 +1,7 @@
 package com.spring_security_app.service;
 
-import com.spring_security_app.domain.Role;
-import com.spring_security_app.model.RoleDTO;
+import com.spring_security_app.entity.Role;
+import com.spring_security_app.dto.RoleDTO;
 import com.spring_security_app.repos.RoleRepository;
 import com.spring_security_app.util.NotFoundException;
 import java.util.List;

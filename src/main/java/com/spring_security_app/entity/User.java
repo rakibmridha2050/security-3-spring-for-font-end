@@ -1,4 +1,4 @@
-package com.spring_security_app.domain;
+package com.spring_security_app.entity;
 
 import jakarta.persistence.*;
 
@@ -67,5 +67,15 @@ public class User {
         this.email = email;
     }
     public User() {
+    }
+
+    @PrePersist
+    void createdAt() {
+        this.dateCreated = this.lastUpdated = OffsetDateTime.now();
+    }
+
+    @PreUpdate
+    void updatedAt() {
+        this.lastUpdated = OffsetDateTime.now();
     }
 }

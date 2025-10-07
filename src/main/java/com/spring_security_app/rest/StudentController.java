@@ -1,7 +1,7 @@
 package com.spring_security_app.rest;
 
 
-import com.spring_security_app.domain.StudentModel;
+import com.spring_security_app.entity.StudentModel;
 import com.spring_security_app.service.StudentService;
 import com.spring_security_app.util.ErrorResponse;
 import com.spring_security_app.util.StudentPdfGenerator;

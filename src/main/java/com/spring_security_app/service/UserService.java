@@ -1,9 +1,9 @@
 package com.spring_security_app.service;
 
-import com.spring_security_app.domain.Role;
-import com.spring_security_app.domain.User;
+import com.spring_security_app.entity.Role;
+import com.spring_security_app.entity.User;
 import com.spring_security_app.enums.ERole;
-import com.spring_security_app.model.UserDTO;
+import com.spring_security_app.dto.UserDTO;
 import com.spring_security_app.repos.RoleRepository;
 import com.spring_security_app.repos.UserRepository;
 import com.spring_security_app.util.NotFoundException;
@@ -14,6 +14,9 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -27,6 +30,7 @@ public class UserService {
     private final RoleRepository roleRepository;
     @Autowired
     PasswordEncoder passwordEncoder;
+
     public UserService(final UserRepository userRepository, final RoleRepository roleRepository) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
@@ -57,6 +61,9 @@ public class UserService {
         roleMODERATOR.setLastUpdated(OffsetDateTime.now());
         roleRepository.save(roleMODERATOR);
 
+
+
+
         User adminUser = new User();
         adminUser.setUserName("admin123");
         adminUser.setPassword(getEncodedPassword("admin@pass"));
@@ -65,8 +72,11 @@ public class UserService {
         adminUser.setEmail("admin@gmail.com");
         adminUser.setDateCreated(OffsetDateTime.now());
         adminUser.setLastUpdated(OffsetDateTime.now());
+
         Set<Role> adminRoles = new HashSet<>();
         adminRoles.add(adminRole);
+        adminRoles.add(roleMODERATOR);
+
         adminUser.setRoles(adminRoles);
         userRepository.save(adminUser);
 
@@ -148,4 +158,32 @@ public class UserService {
     public String getEncodedPassword(String password) {
         return passwordEncoder.encode(password);
     }
+
+
+
+    public Page<UserDTO> getAllUsers(int page, int size, String sortBy, String sortDir) {
+        Sort sort = Sort.by(Sort.Order.asc(sortBy)); // Default is ascending order
+        if ("desc".equalsIgnoreCase(sortDir)) {
+            sort = Sort.by(Sort.Order.desc(sortBy));
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<UserDTO> userDTOPage = userRepository.findAll(pageable).map(user -> mapToDTO(user, new UserDTO()));
+        return userDTOPage;
+    }
+
+
+    public Page<UserDTO> searchUsers(String searchTerm, int page, int size, String sortBy, String sortDir) {
+        Sort sort = Sort.by(Sort.Order.asc(sortBy)); // Default to ascending order
+        if ("desc".equalsIgnoreCase(sortDir)) {
+            sort = Sort.by(Sort.Order.desc(sortBy));
+        }
+        Pageable pageable = PageRequest.of(page, size, sort);
+        Page<User> userPage = userRepository.findByUserNameContainingIgnoreCaseOrUserFirstNameContainingIgnoreCaseOrUserLastNameContainingIgnoreCaseOrEmailContainingIgnoreCase(
+                searchTerm, searchTerm, searchTerm, searchTerm, pageable);
+
+        return userPage.map(user -> mapToDTO(user, new UserDTO()));
+    }
+
 }
